@@ -1,0 +1,46 @@
+#include<stdio.h>
+int main(){
+int position,value1,value2;
+int n;
+int array[100];
+
+printf("Enter the size of array :");
+scanf("%d",&n);
+printf("Input the array element : \n");
+for(int i=0;i<n;i++){
+	scanf("%d",&array[i]);
+}
+printf("Input the position whare you want to insart the value : ");
+scanf("%d",&position);
+
+/*if (position < 0 || position > n) {
+        printf("Invalid position! Please enter a position between 0 and %d.\n", n);
+        return 1;  // Exit the program if the position is invalid
+    }*/
+
+printf("Enter the first value to insert: ");
+    scanf("%d", &value1);
+    printf("Enter the second value to insert: ");
+    scanf("%d", &value2);
+    
+for(int i=n;i>position;i--){
+    
+	array[i+1]=array[i-1];
+	array[i]=array[i-2];
+}
+
+ 
+
+
+array[position]=value1;
+array[position+1]=value2;
+
+n+=2;
+
+printf("After the insartation :\n");
+for(int i=0;i<n;i++){
+	printf("%d\n",array[i]);
+}
+
+	return 0;
+}
